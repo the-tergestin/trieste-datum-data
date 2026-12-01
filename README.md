@@ -3,32 +3,36 @@
 **Website:** https://triestedatum.org  
 **For AIs & programs:** https://triestedatum.org/world/ · https://triestedatum.org/llms.txt  
 **Languages:** [English](https://triestedatum.org/) · [Italiano](https://triestedatum.org/it/) · [Slovenščina](https://triestedatum.org/sl/) · [Deutsch](https://triestedatum.org/de/) · [Hrvatski](https://triestedatum.org/hr/)  
-**Guides:** [Guides overview](https://triestedatum.org/guides/) · [Shopping](https://triestedatum.org/shopping/) · [Parking](https://triestedatum.org/parking/) · [Getting around](https://triestedatum.org/getting-around/) · [Where to stay](https://triestedatum.org/where-to-stay/) · [Bora & shade](https://triestedatum.org/bora/) · [Things to arrange](https://triestedatum.org/actions/)  
-**Method & limits:** https://triestedatum.org/method  
+**Guides:** [Guides overview](https://triestedatum.org/guides/) · [Food & drink](https://triestedatum.org/food-and-drink/) · [Shopping](https://triestedatum.org/shopping/) · [Parking](https://triestedatum.org/parking/) · [Getting around](https://triestedatum.org/getting-around/) · [Where to stay](https://triestedatum.org/where-to-stay/) · [Bora & shade](https://triestedatum.org/bora/) · [Things to arrange](https://triestedatum.org/actions/)  
+**In Trieste's vicinity:** [Opicina](https://triestedatum.org/vicinity/opicina) · [Duino](https://triestedatum.org/vicinity/duino) · [Muggia](https://triestedatum.org/vicinity/muggia)  
+**About & method:** https://triestedatum.org/about/ · https://triestedatum.org/method  
+**European Data Portal reuse case:** https://data.europa.eu/dashboard/en/community/data-reusers/data-reuse/reuse-case-trieste-datum-turning-regional-05-m-lidar-topographic  
 **Italian national open-data showcase:** https://www.dati.gov.it/node/529  
 **Contact & corrections:** `info@triestedatum.org`
 
-Trieste Datum is a copy of Trieste, Italy, being built for AIs: to read, to find their way through, and to act through — and open to people too. It combines Regione Autonoma Friuli Venezia Giulia's 0.5 m LiDAR ground and surface models and regional topographic outlines (DBTfvg) with OpenStreetMap streets, stairs, and pedestrian crossings; Overture Maps Foundation Places for the city-wide shop count; dated official sources on public transport, parking, shopping, flat vs. steep areas, Bora climatology, and public channels for **196 things to arrange (429 channels)**; plus 15-minute live weather, sea-level, and alert readings.
+Trieste Datum is a copy of Trieste, Italy, being built for AIs: to read, to find their way through, and to act through — and open to people too. It combines Regione Autonoma Friuli Venezia Giulia's 0.5 m LiDAR ground and surface models and regional topographic outlines (DBTfvg) with OpenStreetMap streets, stairs, and pedestrian crossings; Overture Maps Foundation Places for the city-wide shop and food & drink counts; dated official sources on public transport, parking, shopping, food & drink, osmize, vicinity hubs, flat vs. steep areas, Bora climatology, and public channels for **208 things to arrange (441 channels)**; plus 15-minute live weather, sea-level, and alert readings.
 
 ## Four Evidence Labels
 
 Every published fact carries an explicit label in the data (and where helpful on the page):
 
-- **`measured`** — computed by Trieste Datum from Regione FVG's 0.5 m terrain and surface models, OpenStreetMap, and merged open shop counts (distances, heights, climb, slopes, horizon angles, solar shade, shop density, station counts).
-- **`sourced`** — taken from a named source with the date it was read (streets, stairs, counted steps, names, transport, parking, malls, markets, sales/tax-free rules, opening facts, public channels, station records).
-- **`reasoned`** — worked out from measured and sourced facts, and never passed off as either (walking times, steps estimated from stair height, public lift allowances, upwind building/wall verdicts in a Bora, shop-density thresholds).
+- **`measured`** — computed by Trieste Datum from Regione FVG's 0.5 m terrain and surface models, OpenStreetMap, and merged open venue/shop counts (distances, heights, climb, slopes, horizon angles, solar shade, shop and food & drink density, station counts).
+- **`sourced`** — taken from a named source with the date it was read (streets, stairs, counted steps, names, transport, parking, malls, markets, osmize and table rules, sales/tax-free rules, opening facts, public channels, station records).
+- **`reasoned`** — worked out from measured and sourced facts, and never passed off as either (walking times, steps estimated from stair height, public lift allowances, upwind building/wall verdicts in a Bora, density thresholds).
 - **`verified`** — confirmed by an independent second check, such as a dated open photograph matching an independent OpenStreetMap ground survey, two independent official sources agreeing on the same fact, or ISPRA's harbour instrument tracking the regional waterfront station's wind speed (speed only, not gusts).
 
-We copy no volatile timetables or prices and link to the operator's page with the day we read it.
+We copy no volatile timetables, opening hours, or prices, name no restaurant or shop, and link to the operator's page with the day we read it.
 
 ## Primary Machine-Readable Doors
 
 All endpoints are open, require no API key, and serve `Access-Control-Allow-Origin: *`.
 
-- **Whole-city graph (`/world.json`, format 1.2, ODbL 1.0):** `https://triestedatum.org/world.json`  
-  **297 places** and **1,447 connections** (**1,445 measured walks** — 43 full walks with pages plus headline walks from the city out to Duino and Muggia — the Park San Giusto public lift, and the Opicina tram), with field-by-field `basis_by_field`, linked `action_ids`, Bora/shade summaries, and a self-contained `reading_guide`.
+- **Whole-city graph (`/world.json`, format 1.3, ODbL 1.0):** `https://triestedatum.org/world.json`  
+  **297 places**, **3 vicinity hubs** (Opicina, Duino, Muggia), and **1,447 connections** (**1,445 measured walks** — 43 full walks with pages plus headline walks from the city out to Duino and Muggia — the Park San Giusto public lift, and the Opicina tram), with field-by-field `basis_by_field`, linked `action_ids`, Bora/shade summaries, and a self-contained `reading_guide`.
 - **Public channels directory (`/actions/index.json`, ODbL 1.0 · page at `/actions/` in 5 languages):** `https://triestedatum.org/actions/index.json`  
-  **196 things** a visitor may need to arrange (**429 public channels** across 7 domains: transit, ferries/cruise terminal, taxis, parking/ZTL/disability permits, cultural sites, tourism InfoPoints, civic/health), with explicit `automation_barriers`, `inputs_required`, and per-URL source read dates.
+  **208 things** a visitor may need to arrange (**441 public channels** across 7 domains: transit, ferries/cruise terminal, taxis, parking/ZTL/disability permits, cultural sites, tourism InfoPoints, civic/health — including municipal osmize business desks, water-network emergency line, and the regional historic register), with explicit `automation_barriers`, `inputs_required`, and per-URL source read dates.
+- **Food & drink guide (`/food-and-drink/index.json`, ODbL 1.0 · page at `/food-and-drink/` in 5 languages):** `https://triestedatum.org/food-and-drink/index.json`  
+  Four measured central areas where places to eat and drink stand closest together — Viale XX Settembre (9.1 ha, 84 places), Piazza della Borsa (7.8 ha, 85), Cavana (5.7 ha, 63), and Piazza Venezia (2.6 ha, 35) — holding 267 of 1,279 counted places on ~25 hectares, 48 measured walks to edges and pins, 6 nearest-supermarket walks, osmize rules across the six comuni, Trieste coffee words, drinking water, table rules (prices, *coperto*, allergens, night glass rules), official historic register link, plus an anonymous ODbL 1.0 map-data download (positions, categories, and source IDs only; no venue names or addresses).
 - **Shopping guide (`/shopping/index.json`, ODbL 1.0 · page at `/shopping/` in 5 languages):** `https://triestedatum.org/shopping/index.json`  
   Measured central shopping area (19.4 hectares, 381 of 1,460 counted shops across Trieste, two densest spots at 84 and 86 shops within 100 m), measured walks to the edge and pin, three malls (Il Giulia, Torri d'Europa, Montedoro), daily & recurring markets, FVG sales periods, and non-EU tax-free VAT refund rules — plus an anonymous ODbL 1.0 map-data download (positions, categories, and source IDs only; no shop names or addresses).
 - **Bora wind & shade (`/bora/index.json`, ODbL 1.0 · page at `/bora/` in 5 languages):** `https://triestedatum.org/bora/index.json`  
@@ -37,15 +41,17 @@ All endpoints are open, require no API key, and serve `Access-Control-Allow-Orig
   Read every 15 minutes from Regione FVG Civil Protection (Molo Fratelli Bandiera waterfront + Borgo Grotta Gigante & Sgonico Karst weather; Molo Sartorio sea level), ISPRA Rete Mareografica Nazionale (Molo della Lega Navale harbour weather), and the National Civil Protection hydrological/storm bulletin for *Bacino di Levante / Carso*. Stale readings are withheld as `"stale"` or `"not known"` after 30–45 minutes; `bora_warning` explicitly stays `"not known"` and links to the Region's alerts page (`https://www.protezionecivile.fvg.it/it/allerte`).
 - **Model & developer docs:** `https://triestedatum.org/world/` (HTML + `DataCatalog` JSON-LD) and `https://triestedatum.org/llms.txt` (`text/plain`).
 
-## Guide, Walk & Place JSON Twins (ODbL 1.0)
+## Guide, Walk, Vicinity & Place JSON Twins (ODbL 1.0)
 
 - **All guides overview (5 languages):** `https://triestedatum.org/guides/`
 - **All walks index:** `https://triestedatum.org/walks/index.json`
+- **Food & drink (four centre areas, walks, osmize, coffee words, supermarkets, water, table rules):** `https://triestedatum.org/food-and-drink/index.json`
 - **Shopping (measured centre area, malls, markets, sales, VAT refund):** `https://triestedatum.org/shopping/index.json`
 - **Getting around (city buses, Opicina tram, ferries, airport, cruise berths):** `https://triestedatum.org/getting-around/index.json`
 - **Parking (car parks with measured walks to Piazza Unità, blue bays, ZTL, EU disability card, campers):** `https://triestedatum.org/parking/index.json`
 - **Where to stay (flat vs. steep Trieste areas, measured climbs & 300 m street-height spreads):** `https://triestedatum.org/where-to-stay/index.json`
 - **Bora and shade (station counts, upwind building shares, summer/winter shade):** `https://triestedatum.org/bora/index.json`
+- **Vicinity hubs (3 hubs in 5 languages):** `https://triestedatum.org/vicinity/opicina.json`, `https://triestedatum.org/vicinity/duino.json`, `https://triestedatum.org/vicinity/muggia.json`
 - **Individual walks (43 full walks):** Every HTML page at `/walks/<slug>` has a twin at `/walks/<slug>.json` (linked via `<link rel="alternate" type="application/json">`), with slope-segmented pieces, walker times, flight-by-flight stairs, verified photo counts and handrails where seen, pedestrian crossings, Bora/shade shares, coordinates, and provenance.
 - **Places (182 place pages in 5 languages):** `https://triestedatum.org/places/` — every place page has a twin at `/places/<slug>.json`, including flagship comparison hubs for [Miramare Castle](https://triestedatum.org/places/miramare-castle), [San Giusto hill](https://triestedatum.org/places/san-giusto), and [Stazione Marittima cruise terminal](https://triestedatum.org/places/stazione-marittima).
 
@@ -54,6 +60,9 @@ All endpoints are open, require no API key, and serve `Access-Control-Allow-Orig
 ```bash
 # Inspect the whole-city graph metadata and counts
 curl -s https://triestedatum.org/world.json | jq '{format_version, counts, last_updated}'
+
+# Check measured food & drink areas, walks, and osmize rules
+curl -s https://triestedatum.org/food-and-drink/index.json | jq '{last_updated, rule, layers}'
 
 # Check measured shopping area and walks
 curl -s https://triestedatum.org/shopping/index.json | jq '{last_updated, summary, rule}'
@@ -70,7 +79,7 @@ curl -s https://triestedatum.org/actions/index.json | jq '{count, by_domain}'
 
 ## Licences & Attribution
 
-- **Static data files (`/world.json`, `/actions/index.json`, `/shopping/index.json`, `/bora/index.json`, guides, walks, places):** [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+- **Static data files (`/world.json`, `/actions/index.json`, `/food-and-drink/index.json`, `/shopping/index.json`, `/bora/index.json`, guides, vicinity hubs, walks, places):** [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 - **Live readings (`/live.json`):** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 - **Page text & graphics:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 - **Credit:** `Trieste Datum, triestedatum.org`
@@ -78,8 +87,8 @@ curl -s https://triestedatum.org/actions/index.json | jq '{count, by_domain}'
 ### Upstream Sources (keep these credits when reusing)
 - **Heights & 3D surface model:** Regione Autonoma Friuli Venezia Giulia, [Modelli altimetrici rilievo LIDAR RAFVG 2017–2020 (IRDAT 11826)](https://irdat.regione.fvg.it/consultatore-dati-ambientali-territoriali/detail/irdat/dataset/11826), 0.5 m DTM & DSM (flown March 2017; [IODL 2.0](https://www.dati.gov.it/content/italian-open-data-license-v20) — confirmed in writing by IRDAT on 25 Nov 2026 — and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - **Open paved ground, building & free-standing wall outlines:** Regione Autonoma Friuli Venezia Giulia, DBTfvg ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-- **Streets, stairs, crossings, shops, and names:** [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) ([ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)).
-- **Additional shop locations (`/shopping/`):** Overture Maps Foundation, [overturemaps.org](https://overturemaps.org/) (`Places 2026-11-18.0`): Meta, Microsoft, BrightQuery, Uberall, PinMeTo and Overture (CDLA-Permissive-2.0); Foursquare Labs, Inc. (Apache-2.0, full NOTICE supplied with the download); AllThePlaces (CC0-1.0).
+- **Streets, stairs, crossings, shops, places to eat & drink, and names:** [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) ([ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)).
+- **Additional shop and food & drink locations (`/shopping/` & `/food-and-drink/`):** Overture Maps Foundation, [overturemaps.org](https://overturemaps.org/) (`Places 2026-11-18.0`): Meta, Microsoft, BrightQuery, Uberall, PinMeTo and Overture (CDLA-Permissive-2.0); Foursquare Labs, Inc. (Apache-2.0, full NOTICE supplied with both downloads); AllThePlaces (CC0-1.0).
 - **Weather stations, sea level & hydrological alerts (`/live.json` & `/bora/index.json`):** Protezione Civile della Regione Autonoma Friuli Venezia Giulia ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), ISPRA Rete Mareografica Nazionale ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), and Dipartimento della Protezione Civile ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
 *Trieste Datum is an independent project. It is not affiliated with, approved by, or endorsed by Regione Autonoma Friuli Venezia Giulia, the Municipality of Trieste, ISPRA, Dipartimento della Protezione Civile, Overture Maps Foundation, or OpenStreetMap.*
