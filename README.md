@@ -17,11 +17,12 @@ Trieste Datum is a copy of Trieste, Italy, being built for AIs: to read, to find
 
 **Endpoint:** `https://triestedatum.org/mcp` (Streamable HTTP, read-only, JSON responses, CORS `*`, **no sign-in / no API key**; supports both MCP `2026-07-28` and `2025` clients).
 
-- **Tools (v1.2.0):**
+- **Tools (v1.3.0):**
   - `search` — find any Trieste place, civic venue (including location-only places), hub, or area by its name in English, Italian, Slovene, German, or Croatian (with clearly flagged partial-match fallback).
-  - `fetch` — read a place (`place:<id>`), vicinity hub (`hub:<id>`), connection (`connection:<id>`), area summary (`area:trieste`), or pre-sliced city guide (`guide:<slug>`, `guide:<slug>:2`, … covering all 6 guides in 26 parts ≤40 KB each) with labels, top-level `never_say` guardrails, credits, and a SHA-256 build hash (`/world/build.json`).
-  - `walk_between` — return the measured walk between two places oriented in the direction asked (distance, climb/descent swapped on return, steepest 20 m slope, stair flights, verified step counts or `"not known"`, walker times, shade/Bora summaries, plus deep-walk alternatives: `way_avoiding_stairs`, `with_public_lift`, and `going_down`; returns `no_known_point` for location-only venues).
+  - `fetch` — read a place (`place:<id>`), vicinity hub (`hub:<id>`), connection (`connection:<id>`), area summary (`area:trieste`), or pre-sliced city guide (`guide:<slug>`, `guide:<slug>:2`, … covering all 6 city guides plus `guide:street-facilities` for 11 municipal toilets, 15 lifts, 347 porticoes & 2 galleries, and `guide:transit-data` for timetable reuse licences, all ≤40 KB each) with labels, top-level `never_say` guardrails, credits, and a SHA-256 build hash (`/world/build.json`).
+  - `walk_between` — return the measured walk between two places oriented in the direction asked (distance, climb/descent swapped on return, steepest 20 m slope, stair flights, verified step counts or `"not known"`, counted crossings on the 43 full-page walks, walker times, shade/Bora summaries, plus deep-walk alternatives: `way_avoiding_stairs`, `with_public_lift`, and `going_down`; returns `no_known_point` for location-only venues).
   - `reachable_from` — from any of the **304 mapped places**, list all mapped places reachable on foot within up to **30 minutes** under mobility constraints (`avoid_stairs`, `max_slope_pct` of `10`, `8`, or `6%`, `steady` or `everyday` pace), reading pre-computed 0.5 m LiDAR reach slices (`/world/reach/<id>.json`) with explicit `never_say` guardrails and `no_known_point` for location-only venues.
+  - `live_conditions_at` — couple `/live.json` readings at call time (waterfront & Karst wind/gusts, ISPRA harbour wind vane Bora-sector check, Molo Sartorio IGM sea level beside the Comune's >100/>115/>130 cm bands, hydrological bulletin) with a place's or walk's 0.5 m 3D upwind solid-obstacle shares and solar-shade snapshots, preserving strict staleness withholding and `"not known"` bounds.
 - **Connect in Claude.ai:** *Settings / Customize → Connectors → Add custom connector* → URL `https://triestedatum.org/mcp` (No sign-in auto-detected).
 - **Connect in ChatGPT:** *Settings → Apps & Connectors (Developer mode) → Add custom MCP server* → URL `https://triestedatum.org/mcp` → Authentication: *No authentication*.
 
@@ -40,8 +41,8 @@ We copy no volatile timetables, opening hours, or prices, name no restaurant or 
 
 All endpoints are open, require no API key, and serve `Access-Control-Allow-Origin: *`.
 
-- **Public MCP server (`/mcp`, v1.2.0):** `https://triestedatum.org/mcp`  
-  Stateless read-only 4-tool MCP endpoint (`search`, `fetch`, `walk_between`, `reachable_from`) reading pre-sliced per-place, per-connection, per-guide, and effort-reach files (`/world/places/`, `/world/connections/`, `/world/guides/`, `/world/reach/` — 304 reach slices), `/places/index.json`, and `/world/build.json` (SHA-256 build manifest attached to every response).
+- **Public MCP server (`/mcp`, v1.3.0):** `https://triestedatum.org/mcp`  
+  Stateless read-only 5-tool MCP endpoint (`search`, `fetch`, `walk_between`, `reachable_from`, `live_conditions_at`) reading pre-sliced per-place, per-connection, per-guide, street-facilities, transit-data, live-conditions, and effort-reach files (`/world/places/`, `/world/connections/`, `/world/guides/`, `/world/reach/` — 304 reach slices), `/live.json`, `/places/index.json`, and `/world/build.json` (SHA-256 build manifest attached to every response).
 - **Fast 5-language places index (`/places/index.json`, format 1.1, ODbL 1.0):** `https://triestedatum.org/places/index.json`  
   Compact (~97 KB raw) lookup covering all **304 mapped places**, **4 location-only civic places**, and **3 vicinity hubs** by name in English, Italian, Slovene, German, and Croatian, with elevations, Wikidata IDs, direct JSON URLs, matching & partial-match rules, and guardrails. Start here before fetching the larger `/world.json`.
 - **Whole-city graph (`/world.json`, format 1.4, ODbL 1.0):** `https://triestedatum.org/world.json`  
