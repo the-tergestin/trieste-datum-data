@@ -17,10 +17,10 @@ Trieste Datum is a copy of Trieste, Italy, being built for AIs: to read, to find
 
 **Endpoint:** `https://triestedatum.org/mcp` (Streamable HTTP, read-only, JSON responses, CORS `*`, **no sign-in / no API key**; supports both MCP `2026-07-28` and `2025` clients).
 
-- **Tools (v1):**
-  - `search` — find any Trieste place, hub, or area by its name in English, Italian, Slovene, German, or Croatian (with clearly flagged partial-match fallback).
-  - `fetch` — read a place (`place:<id>`), vicinity hub (`hub:<id>`), connection (`connection:<id>`), or area summary (`area:trieste`) with labels, caveats, and credits.
-  - `walk_between` — return the measured walk between two places oriented in the direction asked (distance, climb/descent swapped on return, steepest 20 m slope, stair flights, verified step counts or `"not known"`, walker times, and shade/Bora summaries).
+- **Tools (v1.1.0):**
+  - `search` — find any Trieste place, civic venue (including location-only places), hub, or area by its name in English, Italian, Slovene, German, or Croatian (with clearly flagged partial-match fallback).
+  - `fetch` — read a place (`place:<id>`), vicinity hub (`hub:<id>`), connection (`connection:<id>`), area summary (`area:trieste`), or pre-sliced city guide (`guide:<slug>`, `guide:<slug>:2`, … covering all 6 guides in 26 parts ≤40 KB each) with labels, top-level `never_say` guardrails, credits, and a SHA-256 build hash (`/world/build.json`).
+  - `walk_between` — return the measured walk between two places oriented in the direction asked (distance, climb/descent swapped on return, steepest 20 m slope, stair flights, verified step counts or `"not known"`, walker times, shade/Bora summaries, plus deep-walk alternatives: `way_avoiding_stairs`, `with_public_lift`, and `going_down`; returns `no_known_point` for location-only venues).
 - **Connect in Claude.ai:** *Settings / Customize → Connectors → Add custom connector* → URL `https://triestedatum.org/mcp` (No sign-in auto-detected).
 - **Connect in ChatGPT:** *Settings → Apps & Connectors (Developer mode) → Add custom MCP server* → URL `https://triestedatum.org/mcp` → Authentication: *No authentication*.
 
@@ -39,12 +39,12 @@ We copy no volatile timetables, opening hours, or prices, name no restaurant or 
 
 All endpoints are open, require no API key, and serve `Access-Control-Allow-Origin: *`.
 
-- **Public MCP server (`/mcp`):** `https://triestedatum.org/mcp`  
-  Stateless read-only MCP endpoint (`search`, `fetch`, `walk_between`) reading pre-sliced per-place and per-connection files (`/world/places/`, `/world/connections/`) and `/places/index.json`.
-- **Fast 5-language places index (`/places/index.json`, format 1.0, ODbL 1.0):** `https://triestedatum.org/places/index.json`  
-  Compact (~95 KB raw / ~21 KB gzipped) lookup covering all **297 places** and **3 vicinity hubs** by name in English, Italian, Slovene, German, and Croatian, with elevations, Wikidata IDs, direct JSON URLs, matching & partial-match rules, and guardrails. Start here before fetching the larger `/world.json`.
-- **Whole-city graph (`/world.json`, format 1.3, ODbL 1.0):** `https://triestedatum.org/world.json`  
-  **297 places**, **3 vicinity hubs** (Opicina, Duino, Muggia), and **1,449 connections** (43 full walks with pages plus measured connections across Trieste and headline walks out to Duino and Muggia, the Park San Giusto public lift, and the Opicina tram), with field-by-field `basis_by_field`, linked `action_ids`, Bora/shade summaries, and a self-contained `reading_guide`.
+- **Public MCP server (`/mcp`, v1.1.0):** `https://triestedatum.org/mcp`  
+  Stateless read-only MCP endpoint (`search`, `fetch`, `walk_between`) reading pre-sliced per-place, per-connection, and per-guide files (`/world/places/`, `/world/connections/`, `/world/guides/`), `/places/index.json`, and `/world/build.json` (SHA-256 build manifest attached to every response).
+- **Fast 5-language places index (`/places/index.json`, format 1.1, ODbL 1.0):** `https://triestedatum.org/places/index.json`  
+  Compact (~97 KB raw) lookup covering all **304 mapped places**, **4 location-only civic places**, and **3 vicinity hubs** by name in English, Italian, Slovene, German, and Croatian, with elevations, Wikidata IDs, direct JSON URLs, matching & partial-match rules, and guardrails. Start here before fetching the larger `/world.json`.
+- **Whole-city graph (`/world.json`, format 1.4, ODbL 1.0):** `https://triestedatum.org/world.json`  
+  **304 mapped places**, **4 location-only places**, **3 vicinity hubs** (Opicina, Duino, Muggia), and **1,487 connections** (43 full walks with pages plus measured connections across Trieste and headline walks out to Duino and Muggia, the Park San Giusto public lift, and the Opicina tram), with field-by-field `basis_by_field`, linked `action_ids`, Bora/shade summaries, and a self-contained `reading_guide`.
 - **Public channels directory (`/actions/index.json`, ODbL 1.0 · page at `/actions/` in 5 languages):** `https://triestedatum.org/actions/index.json`  
   **207 things** a visitor may need to arrange (**440 public channels** across 7 domains: transit, ferries/cruise terminal, taxis, parking/ZTL/disability permits, cultural sites, tourism InfoPoints, civic/health — including municipal osmize business desks, water-network emergency line, and the regional historic register), with explicit `automation_barriers`, `inputs_required`, `dated_fields`, and per-URL source read dates.
 - **Food & drink guide (`/food-and-drink/index.json`, ODbL 1.0 · page at `/food-and-drink/` in 5 languages):** `https://triestedatum.org/food-and-drink/index.json`  
@@ -70,7 +70,7 @@ All endpoints are open, require no API key, and serve `Access-Control-Allow-Orig
 - **Bora and shade (station counts, upwind building shares, summer/winter shade):** `https://triestedatum.org/bora/index.json`
 - **Vicinity hubs (3 hubs in 5 languages):** `https://triestedatum.org/vicinity/opicina.json`, `https://triestedatum.org/vicinity/duino.json`, `https://triestedatum.org/vicinity/muggia.json`
 - **Individual walks (43 full walks):** Every HTML page at `/walks/<slug>` has a twin at `/walks/<slug>.json` (linked via `<link rel="alternate" type="application/json">`), with slope-segmented pieces, walker times, flight-by-flight stairs, verified photo counts and handrails where seen, pedestrian crossings, Bora/shade shares, coordinates, and provenance.
-- **Places (182 place pages in 5 languages):** `https://triestedatum.org/places/` — every place page has a twin at `/places/<slug>.json`, including flagship comparison hubs for [Miramare Castle](https://triestedatum.org/places/miramare-castle), [San Giusto hill](https://triestedatum.org/places/san-giusto), and [Stazione Marittima cruise terminal](https://triestedatum.org/places/stazione-marittima).
+- **Places (187 place pages in 5 languages):** `https://triestedatum.org/places/` — every place page has a twin at `/places/<slug>.json`, including flagship comparison hubs for [Miramare Castle](https://triestedatum.org/places/miramare-castle), [San Giusto hill](https://triestedatum.org/places/san-giusto), and [Stazione Marittima cruise terminal](https://triestedatum.org/places/stazione-marittima).
 
 ### Quick Examples (`curl`)
 
