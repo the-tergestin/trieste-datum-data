@@ -1,7 +1,8 @@
-# Trieste Datum — Open Data & AI Endpoints
+# Trieste Datum — Open Data, MCP Server & AI Endpoints
 
 **Website:** https://triestedatum.org  
-**For AIs & programs:** https://triestedatum.org/world/ · https://triestedatum.org/llms.txt  
+**Public MCP server (no sign-in):** `https://triestedatum.org/mcp`  
+**For AIs & programs:** https://triestedatum.org/places/index.json · https://triestedatum.org/world/ · https://triestedatum.org/llms.txt  
 **Languages:** [English](https://triestedatum.org/) · [Italiano](https://triestedatum.org/it/) · [Slovenščina](https://triestedatum.org/sl/) · [Deutsch](https://triestedatum.org/de/) · [Hrvatski](https://triestedatum.org/hr/)  
 **Guides:** [Guides overview](https://triestedatum.org/guides/) · [Food & drink](https://triestedatum.org/food-and-drink/) · [Shopping](https://triestedatum.org/shopping/) · [Parking](https://triestedatum.org/parking/) · [Getting around](https://triestedatum.org/getting-around/) · [Where to stay](https://triestedatum.org/where-to-stay/) · [Bora & shade](https://triestedatum.org/bora/) · [Things to arrange](https://triestedatum.org/actions/)  
 **In Trieste's vicinity:** [Opicina](https://triestedatum.org/vicinity/opicina) · [Duino](https://triestedatum.org/vicinity/duino) · [Muggia](https://triestedatum.org/vicinity/muggia)  
@@ -10,7 +11,18 @@
 **Italian national open-data showcase:** https://www.dati.gov.it/node/529  
 **Contact & corrections:** `info@triestedatum.org`
 
-Trieste Datum is a copy of Trieste, Italy, being built for AIs: to read, to find their way through, and to act through — and open to people too. It combines Regione Autonoma Friuli Venezia Giulia's 0.5 m LiDAR ground and surface models and regional topographic outlines (DBTfvg) with OpenStreetMap streets, stairs, and pedestrian crossings; Overture Maps Foundation Places for the city-wide shop and food & drink counts; dated official sources on public transport, parking, shopping, food & drink, osmize, vicinity hubs, flat vs. steep areas, Bora climatology, and public channels for **208 things to arrange (441 channels)**; plus 15-minute live weather, sea-level, and alert readings.
+Trieste Datum is a copy of Trieste, Italy, being built for AIs: to read, to find their way through, and to act through — and open to people too. It combines Regione Autonoma Friuli Venezia Giulia's 0.5 m LiDAR ground and surface models and regional topographic outlines (DBTfvg) with OpenStreetMap streets, stairs, and pedestrian crossings; Overture Maps Foundation Places for the city-wide shop and food & drink counts; dated official sources on public transport, parking, shopping, food & drink, osmize, vicinity hubs, flat vs. steep areas, Bora climatology, and public channels for **207 things to arrange (440 channels)**; plus 15-minute live weather, sea-level, and alert readings.
+
+## Connect via MCP (Model Context Protocol)
+
+**Endpoint:** `https://triestedatum.org/mcp` (Streamable HTTP, read-only, JSON responses, CORS `*`, **no sign-in / no API key**; supports both MCP `2026-07-28` and `2025` clients).
+
+- **Tools (v1):**
+  - `search` — find any Trieste place, hub, or area by its name in English, Italian, Slovene, German, or Croatian (with clearly flagged partial-match fallback).
+  - `fetch` — read a place (`place:<id>`), vicinity hub (`hub:<id>`), connection (`connection:<id>`), or area summary (`area:trieste`) with labels, caveats, and credits.
+  - `walk_between` — return the measured walk between two places oriented in the direction asked (distance, climb/descent swapped on return, steepest 20 m slope, stair flights, verified step counts or `"not known"`, walker times, and shade/Bora summaries).
+- **Connect in Claude.ai:** *Settings / Customize → Connectors → Add custom connector* → URL `https://triestedatum.org/mcp` (No sign-in auto-detected).
+- **Connect in ChatGPT:** *Settings → Apps & Connectors (Developer mode) → Add custom MCP server* → URL `https://triestedatum.org/mcp` → Authentication: *No authentication*.
 
 ## Four Evidence Labels
 
@@ -27,10 +39,14 @@ We copy no volatile timetables, opening hours, or prices, name no restaurant or 
 
 All endpoints are open, require no API key, and serve `Access-Control-Allow-Origin: *`.
 
+- **Public MCP server (`/mcp`):** `https://triestedatum.org/mcp`  
+  Stateless read-only MCP endpoint (`search`, `fetch`, `walk_between`) reading pre-sliced per-place and per-connection files (`/world/places/`, `/world/connections/`) and `/places/index.json`.
+- **Fast 5-language places index (`/places/index.json`, format 1.0, ODbL 1.0):** `https://triestedatum.org/places/index.json`  
+  Compact (~95 KB raw / ~21 KB gzipped) lookup covering all **297 places** and **3 vicinity hubs** by name in English, Italian, Slovene, German, and Croatian, with elevations, Wikidata IDs, direct JSON URLs, matching & partial-match rules, and guardrails. Start here before fetching the larger `/world.json`.
 - **Whole-city graph (`/world.json`, format 1.3, ODbL 1.0):** `https://triestedatum.org/world.json`  
-  **297 places**, **3 vicinity hubs** (Opicina, Duino, Muggia), and **1,447 connections** (**1,445 measured walks** — 43 full walks with pages plus headline walks from the city out to Duino and Muggia — the Park San Giusto public lift, and the Opicina tram), with field-by-field `basis_by_field`, linked `action_ids`, Bora/shade summaries, and a self-contained `reading_guide`.
+  **297 places**, **3 vicinity hubs** (Opicina, Duino, Muggia), and **1,449 connections** (43 full walks with pages plus measured connections across Trieste and headline walks out to Duino and Muggia, the Park San Giusto public lift, and the Opicina tram), with field-by-field `basis_by_field`, linked `action_ids`, Bora/shade summaries, and a self-contained `reading_guide`.
 - **Public channels directory (`/actions/index.json`, ODbL 1.0 · page at `/actions/` in 5 languages):** `https://triestedatum.org/actions/index.json`  
-  **208 things** a visitor may need to arrange (**441 public channels** across 7 domains: transit, ferries/cruise terminal, taxis, parking/ZTL/disability permits, cultural sites, tourism InfoPoints, civic/health — including municipal osmize business desks, water-network emergency line, and the regional historic register), with explicit `automation_barriers`, `inputs_required`, and per-URL source read dates.
+  **207 things** a visitor may need to arrange (**440 public channels** across 7 domains: transit, ferries/cruise terminal, taxis, parking/ZTL/disability permits, cultural sites, tourism InfoPoints, civic/health — including municipal osmize business desks, water-network emergency line, and the regional historic register), with explicit `automation_barriers`, `inputs_required`, `dated_fields`, and per-URL source read dates.
 - **Food & drink guide (`/food-and-drink/index.json`, ODbL 1.0 · page at `/food-and-drink/` in 5 languages):** `https://triestedatum.org/food-and-drink/index.json`  
   Four measured central areas where places to eat and drink stand closest together — Viale XX Settembre (9.1 ha, 84 places), Piazza della Borsa (7.8 ha, 85), Cavana (5.7 ha, 63), and Piazza Venezia (2.6 ha, 35) — holding 267 of 1,279 counted places on ~25 hectares, 48 measured walks to edges and pins, 6 nearest-supermarket walks, osmize rules across the six comuni, Trieste coffee words, drinking water, table rules (prices, *coperto*, allergens, night glass rules), official historic register link, plus an anonymous ODbL 1.0 map-data download (positions, categories, and source IDs only; no venue names or addresses).
 - **Shopping guide (`/shopping/index.json`, ODbL 1.0 · page at `/shopping/` in 5 languages):** `https://triestedatum.org/shopping/index.json`  
@@ -44,6 +60,7 @@ All endpoints are open, require no API key, and serve `Access-Control-Allow-Orig
 ## Guide, Walk, Vicinity & Place JSON Twins (ODbL 1.0)
 
 - **All guides overview (5 languages):** `https://triestedatum.org/guides/`
+- **All places by name (5 languages):** `https://triestedatum.org/places/index.json`
 - **All walks index:** `https://triestedatum.org/walks/index.json`
 - **Food & drink (four centre areas, walks, osmize, coffee words, supermarkets, water, table rules):** `https://triestedatum.org/food-and-drink/index.json`
 - **Shopping (measured centre area, malls, markets, sales, VAT refund):** `https://triestedatum.org/shopping/index.json`
@@ -58,6 +75,16 @@ All endpoints are open, require no API key, and serve `Access-Control-Allow-Orig
 ### Quick Examples (`curl`)
 
 ```bash
+# Discover tools from the public MCP server (MCP 2026-07-28)
+curl -s -X POST https://triestedatum.org/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'MCP-Protocol-Version: 2026-07-28' \
+  -H 'Mcp-Method: tools/list' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | jq '.result.tools[].name'
+
+# Look up places by 5-language name in the compact index
+curl -s https://triestedatum.org/places/index.json | jq '{counts, hubs: [.hubs[].id]}'
+
 # Inspect the whole-city graph metadata and counts
 curl -s https://triestedatum.org/world.json | jq '{format_version, counts, last_updated}'
 
@@ -79,7 +106,7 @@ curl -s https://triestedatum.org/actions/index.json | jq '{count, by_domain}'
 
 ## Licences & Attribution
 
-- **Static data files (`/world.json`, `/actions/index.json`, `/food-and-drink/index.json`, `/shopping/index.json`, `/bora/index.json`, guides, vicinity hubs, walks, places):** [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+- **Static data files (`/places/index.json`, `/world.json`, `/actions/index.json`, `/food-and-drink/index.json`, `/shopping/index.json`, `/bora/index.json`, guides, vicinity hubs, walks, places):** [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 - **Live readings (`/live.json`):** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 - **Page text & graphics:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 - **Credit:** `Trieste Datum, triestedatum.org`

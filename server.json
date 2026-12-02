@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.the-tergestin/trieste-datum",
+  "title": "Trieste Datum",
+  "description": "0.5 m LiDAR walks, stairs, lifts, elevation & 5-language places for Trieste, Italy (read-only).",
+  "version": "1.0.0",
+  "websiteUrl": "https://triestedatum.org",
+  "icons": [
+    {
+      "src": "https://triestedatum.org/brand/trieste-datum-logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/the-tergestin/trieste-datum-data",
+    "source": "github",
+    "id": "1471681875"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://triestedatum.org/mcp"
+    }
+  ]
+}
