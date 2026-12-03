@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.the-tergestin/trieste-datum",
   "title": "Trieste Datum",
-  "description": "0.5 m LiDAR walks, lift/slope reach, real-time 3D sun & 360° wind, porticoes & guides for Trieste.",
-  "version": "1.5.0",
+  "description": "0.5 m LiDAR walks, lift/slope reach, 3D sun/wind, kind & coordinate search & actions for Trieste.",
+  "version": "1.6.0",
   "websiteUrl": "https://triestedatum.org",
   "icons": [
     {
