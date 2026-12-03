@@ -3,7 +3,7 @@
   "name": "io.github.the-tergestin/trieste-datum",
   "title": "Trieste Datum",
   "description": "0.5 m LiDAR walks, lift/slope reach, real-time 3D sun & 360° wind, porticoes & guides for Trieste.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "websiteUrl": "https://triestedatum.org",
   "icons": [
     {
