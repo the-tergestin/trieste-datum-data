@@ -2,7 +2,7 @@
 
 **Project:** [Trieste Datum](https://triestedatum.org) (`https://triestedatum.org/mcp` — zero sign-in, read-only, open data)  
 **Author:** Arthur Danieli (`@the_tergestin` · `info@triestedatum.org`)  
-**Live Server Version:** `v1.7.1` (live build SHA-256 `8b38553bde1e…`, `4,721` edge files) · **Claude Directory:** [claude.ai/directory/trieste-datum](https://claude.ai/directory/trieste-datum) · **Official MCP Registry:** `io.github.the-tergestin/trieste-datum`  
+**Live Server Version:** `v1.7.1` *(as published 4 Dec 2026; latest live build hash at [triestedatum.org/world/build.json](https://triestedatum.org/world/build.json))* · **Claude Directory:** [claude.ai/directory/trieste-datum](https://claude.ai/directory/trieste-datum) · **Official MCP Registry:** `io.github.the-tergestin/trieste-datum`  
 **Benchmark Receipts:** `1,800` blinded API responses across `TriesteBench v2.0`, `v2.1`, and `v2.2` *(each run cryptographically pinned to its frozen `/world/build.json` SHA-256; dual cross-vendor judging up to Cohen's `κ = 0.8809`)*
 
 ---
@@ -11,7 +11,7 @@ Ask a frontier AI assistant how to walk from Trieste's central train station up 
 
 Ten days ago, I launched [**Trieste Datum**](https://triestedatum.org) to test a simple idea: **what happens if you build the open, machine-navigable physical and civic layer of a real city specifically for AI assistants — where every fact carries a source, a date, an epistemic label, and explicit `"not known"` boundaries?**
 
-I'm not a software engineer and there is no VC funding behind this. I work in my family's hat shop on the Karst above Trieste, Italy, and built Trieste Datum alongside a multi-model AI workflow (Claude, Gemini, and GPT), stitching together public European open datasets and running the entire site and Model Context Protocol (MCP) server at **\$0/month** on Cloudflare's edge.
+I'm not a software engineer and there is no VC funding behind this. I live on the Karst above Trieste, Italy, and work in my family's hat shop in town — building Trieste Datum alongside a multi-model AI workflow (Claude, Gemini, and GPT), stitching together public European open datasets and running the entire site and Model Context Protocol (MCP) server at **\$0/month** on Cloudflare's edge.
 
 ---
 
