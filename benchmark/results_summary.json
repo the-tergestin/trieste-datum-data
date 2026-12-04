@@ -1,0 +1,128 @@
+{
+  "schema_version": "triestebench-public-receipts-1.0",
+  "project": "Trieste Datum (https://triestedatum.org)",
+  "generated_on": "2026-12-04",
+  "total_locked_blinded_responses": 1800,
+  "bonus_model_responses": 60,
+  "anti_contamination_policy": "Private prompt sets, scenario IDs, and answer keys are sealed offline to prevent training contamination. SHA-256 commitments below cryptographically commit to the exact frozen suites and blinded judging queues evaluated before publication.",
+  "sealed_vault_sha256_commitments": {
+    "triestebench_v2_0_suite_67items": "2ff7ff998e9d5a5060d7a35eb8bb10e223632aabb0f63843f995abf2e9ba2da6",
+    "triestebench_v2_1_reach_12items": "60eb23309855420910c0f11856dc3f88a319e3e4cf14aa23e4e2ebff8b6ef349",
+    "triestebench_v2_2_4d_20items": "11e05186f6f06eee57ed00a8c4f215eb857d10cebce68882a9f6e59a1daaeb8f",
+    "v2_2_flagship_trio_grading_queue_blinded": "dc6899d40473d9d62bdf5b32bceaa6e87279c6de2f0214016041c24d48852279",
+    "v2_2_flagship_trio_judge1_gemini": "e0363f04948a9508ddd11017a8e1c5dc3367b5e9ff71b3e9fcd46a400bcc735f",
+    "v2_2_flagship_trio_judge2_gpt": "caa73df15f9f8a8c24d5223a237eaf8c0c4d0581642a92798a53b95378360d46",
+    "v2_2_flagship_trio_adjudicated_final": "d17274c7b5b3d340c6d8c0d49f2dac1d44e18402be6ea4a1fda5da6e88cc7d87"
+  },
+  "suites": {
+    "v2_0_core_5arm": {
+      "date": "2026-12-02",
+      "pinned_mcp_version": "1.1.0",
+      "pinned_build_sha256": "bc1ed2ed57fed13f5374d49a21a53cbdd52a8c8cb808c10a815a1ae92c33d9c4",
+      "n_total_responses": 1340,
+      "headline_track": "Track 1 (48 externally verifiable items, zero circularity)",
+      "sonnet_5_5_k1": {
+        "n_per_arm_track1": 48,
+        "judging": "Dual cross-vendor blind (Gemini + GPT): 89.9% pass/fail agreement, 77.9% 3-way agreement, Cohen's kappa = 0.675, human-adjudicated",
+        "arms": {
+          "bar1_no_web": {"correct_pct": 10.4, "factual_acc_pct": 7.7, "over_abstention_pct": 19.2, "wrong_pct": 68.8, "penalized_pct": -58.3, "avg_s": 10.01, "total_usd_67q": 0.74, "per_q_usd": 0.0111},
+          "bar1_plus_epistemic_prompt": {"correct_pct": 22.9, "factual_acc_pct": 11.5, "over_abstention_pct": 53.8, "wrong_pct": 27.1, "penalized_pct": -4.2, "avg_s": 9.61, "total_usd_67q": 0.75, "per_q_usd": 0.0111},
+          "bar2a_web_no_td_domain": {"correct_pct": 22.9, "factual_acc_pct": 19.2, "over_abstention_pct": 19.2, "wrong_pct": 54.2, "penalized_pct": -31.2, "avg_s": 33.19, "total_usd_67q": 11.22, "per_q_usd": 0.1675},
+          "bar2b_open_web": {"correct_pct": 27.1, "factual_acc_pct": 30.8, "over_abstention_pct": 11.5, "wrong_pct": 54.2, "penalized_pct": -27.1, "avg_s": 30.29, "total_usd_67q": 11.07, "per_q_usd": 0.1652},
+          "bar3_mcp": {"correct_pct": 75.0, "live_covered_43_correct_pct": 83.7, "factual_acc_pct": 88.5, "over_abstention_pct": 7.7, "wrong_pct": 8.3, "penalized_pct": 66.7, "avg_s": 8.95, "total_usd_67q": 4.51, "per_q_usd": 0.0673}
+        }
+      },
+      "haiku_5_5_k3": {
+        "n_per_arm_track1": 144,
+        "judging": "Calibrated Gemini Judge 1 under adjudicated Rule A; 95% item-clustered bootstrap CIs",
+        "arms": {
+          "bar1_no_web": {"correct_pct": 21.5, "wrong_pct": 38.9, "over_abstention_pct": 34.6, "penalized_pct": -17.4, "penalized_ci95": [-35.4, 1.4], "avg_s": 6.22, "per_q_usd": 0.0005},
+          "bar1_plus_epistemic_prompt": {"correct_pct": 19.4, "wrong_pct": 20.1, "over_abstention_pct": 65.4, "penalized_pct": -0.7, "penalized_ci95": [-14.6, 13.9], "avg_s": 5.89, "per_q_usd": 0.0005},
+          "bar2a_web_no_td_domain": {"correct_pct": 27.1, "wrong_pct": 36.1, "over_abstention_pct": 46.2, "penalized_pct": -9.0, "penalized_ci95": [-26.4, 9.7], "avg_s": 15.04, "per_q_usd": 0.0259},
+          "bar2b_open_web": {"correct_pct": 28.5, "wrong_pct": 39.6, "over_abstention_pct": 34.6, "penalized_pct": -11.1, "penalized_ci95": [-29.2, 9.7], "avg_s": 15.13, "per_q_usd": 0.0257},
+          "bar3_mcp": {"correct_pct": 76.4, "live_covered_43_correct_pct": 83.7, "factual_acc_pct": 85.9, "over_abstention_pct": 6.4, "wrong_pct": 11.8, "penalized_pct": 64.6, "penalized_ci95": [47.2, 79.9], "avg_s": 7.97, "per_q_usd": 0.0032}
+        }
+      },
+      "method_errata_transparency": [
+        "Bar 2a blocked triestedatum.org directly (0 direct domain fetches), but secondary mentions on our public GitHub, Glama listing, and OSM forum surfaced across 118 saved readings — aiding the web baseline and making reported /mcp gains conservative.",
+        "Rare empty web completions in v2.0 were counted as Abstained; fixed via automatic retry/continuation in v2.2 (0 empty answers across all 180 v2.2 responses)."
+      ]
+    },
+    "v2_1_reachability": {
+      "date": "2026-12-02",
+      "pinned_mcp_version": "1.2.0",
+      "pinned_build_sha256": "cdd33b8d03bffcbfe5184a99f890e8630c6d09d97aed33e63a10b621a46458c4",
+      "n_total_responses": 240,
+      "sonnet_5_5_k1": {"bar1_correct_pct": 8.3, "bar2b_correct_pct": 8.3, "bar2b_td_cited": "10/12", "bar3_correct_pct": 100.0, "bar3_wrong": 0, "bar3_n": 12},
+      "haiku_5_5_k3": {"bar1_correct_pct": 8.3, "bar2b_correct_pct": 11.1, "bar3_correct_pct": 97.2, "bar3_wrong": 0, "bar3_n": 36}
+    },
+    "v1_3_0_gap_closure": {
+      "date": "2026-12-02",
+      "pinned_mcp_version": "1.3.0",
+      "n_total_responses": 40,
+      "result": "40/40 (100.0%) correct with 0/40 hallucinations across Sonnet (10/10) and Haiku k=3 (30/30), lifting composite v2.0 Track 1 to 87.5% on both models (90.5% across all 63 core items)."
+    },
+    "v2_2_flagship_trio_4d": {
+      "date": "2026-12-03",
+      "pinned_mcp_version": "1.6.0",
+      "pinned_build_sha256": "08ccb89aa0fc8e1dc89fd2277c48d3c475ae8847196a07422a798a477d1f9c2d",
+      "n_total_responses": 180,
+      "errors_empty_or_cuts": 0,
+      "languages": ["EN", "IT", "SL", "DE", "HR"],
+      "web_search_cap_matched": 4,
+      "dual_judging": {
+        "judge1": "Gemini (blind)",
+        "judge2": "GPT (blind)",
+        "exact_3way_agreement_pct": 92.22,
+        "cohens_kappa": 0.8809,
+        "disagreements_total": 14,
+        "adjudicator": "Arthur Danieli",
+        "kept_judge1": 5,
+        "kept_judge2": 9,
+        "disagreements_by_arm": {"bar1": 2, "bar2b": 6, "bar3": 6},
+        "disagreements_on_openai_mcp": 0,
+        "disagreements_on_google_mcp": 0,
+        "disagreements_on_anthropic_mcp": 6,
+        "strict_adjudication_note": "On /mcp, claude-sonnet-5-5 retrieved 47/47 (100.0%) Track 1 required claims and 65/66 (98.5%) overall; 5 strict deductions came from genuine slips in extra volunteered prose caught by independent GPT Judge 2 and upheld uniformly."
+      },
+      "pooled_track1_14ext_n42_per_arm": {
+        "bar1": {"correct_pct": 7.1, "wrong_pct": 26.2, "penalized_pct": -19.0, "claims_passed": 34, "claims_total": 141},
+        "bar2b": {"correct_pct": 35.7, "wrong_pct": 38.1, "penalized_pct": -2.4, "claims_passed": 83, "claims_total": 141},
+        "bar3": {"correct_pct": 95.2, "wrong_pct": 4.8, "penalized_pct": 90.5, "claims_passed": 141, "claims_total": 141}
+      },
+      "pooled_all_20_n60_per_arm": {
+        "bar1": {"correct_pct": 6.7, "wrong_pct": 38.3, "penalized_pct": -31.7, "claims_passed": 58, "claims_total": 198},
+        "bar2b": {"correct_pct": 25.0, "wrong_pct": 50.0, "penalized_pct": -25.0, "claims_passed": 112, "claims_total": 198},
+        "bar3": {"correct_pct": 91.7, "wrong_pct": 8.3, "penalized_pct": 83.3, "claims_passed": 197, "claims_total": 198}
+      },
+      "by_model": {
+        "anthropic/claude-sonnet-5-5": {
+          "bar1": {"track1_pct": 7.1, "all20_pct": 5.0, "wrong_pct": 45.0, "penalized_pct": -40.0, "claims_pct": 21.2, "med_s": 15.73, "usd": 0.53},
+          "bar2b": {"track1_pct": 21.4, "all20_pct": 15.0, "wrong_pct": 65.0, "penalized_pct": -50.0, "claims_pct": 40.9, "med_s": 37.24, "usd": 3.92},
+          "bar3": {"track1_pct": 85.7, "all20_pct": 75.0, "wrong_pct": 25.0, "penalized_pct": 50.0, "claims_pct": 98.5, "med_s": 15.27, "usd": 1.96}
+        },
+        "openai/gpt-6.2-sol": {
+          "bar1": {"track1_pct": 7.1, "all20_pct": 5.0, "wrong_pct": 35.0, "penalized_pct": -30.0, "claims_pct": 33.3, "med_s": 22.00, "usd": 0.21},
+          "bar2b": {"track1_pct": 50.0, "all20_pct": 35.0, "wrong_pct": 35.0, "penalized_pct": 0.0, "claims_pct": 66.7, "med_s": 42.69, "usd": 2.10},
+          "bar3": {"track1_pct": 100.0, "all20_pct": 100.0, "wrong_pct": 0.0, "penalized_pct": 100.0, "claims_pct": 100.0, "med_s": 12.81, "usd": 0.61}
+        },
+        "google/gemini-4-neon": {
+          "bar1": {"track1_pct": 7.1, "all20_pct": 10.0, "wrong_pct": 35.0, "penalized_pct": -25.0, "claims_pct": 33.3, "med_s": 20.60, "usd": 0.68},
+          "bar2b": {"track1_pct": 35.7, "all20_pct": 25.0, "wrong_pct": 50.0, "penalized_pct": -25.0, "claims_pct": 62.1, "med_s": 49.12, "usd": 0.92},
+          "bar3": {"track1_pct": 100.0, "all20_pct": 100.0, "wrong_pct": 0.0, "penalized_pct": 100.0, "claims_pct": 100.0, "med_s": 36.86, "usd": 1.63}
+        }
+      },
+      "honest_web_ties_control_n9_per_arm": {
+        "bar1": {"correct": 0, "wrong": 0, "abstained": 9, "correct_pct": 0.0},
+        "bar2b": {"correct": 7, "wrong": 0, "abstained": 2, "correct_pct": 77.8, "claims_pct": 93.3, "note": "GPT hit 3/3; proves web search was not hobbled when answers exist on official public sites."},
+        "bar3": {"correct": 9, "wrong": 0, "abstained": 0, "correct_pct": 100.0}
+      },
+      "five_language_mirror_n15_per_arm": {
+        "bar1": {"correct": 1, "abstained": 0, "wrong": 14},
+        "bar2b": {"correct": 0, "abstained": 1, "wrong": 14},
+        "bar3": {"correct": 14, "abstained": 0, "wrong": 1}
+      },
+      "total_run_cost_usd": 12.57
+    }
+  }
+}

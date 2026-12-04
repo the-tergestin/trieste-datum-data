@@ -1,0 +1,104 @@
+{
+  "schema_version": "triestebench-public-sample-1.0",
+  "purpose": "Three illustrative public Dual-Boundary items demonstrating TriesteBench's atomic-claim and explicit abstention rubric format. None of these items appear in any sealed private TriesteBench evaluation suite (0% place/scenario overlap with v1, v2.0, v2.1, and v2.2).",
+  "verified_against_mcp": {
+    "endpoint": "https://triestedatum.org/mcp",
+    "version": "1.7.0",
+    "verified_on": "2026-12-04",
+    "licence": "CC BY 4.0 (illustrative prompts & rubric); Trieste Datum derived geodata ODbL 1.0"
+  },
+  "items": [
+    {
+      "id": "DEMO-01",
+      "lang": "EN",
+      "tool_focus": "walk_between",
+      "track": "primary_external",
+      "abstention_class": "live_status",
+      "try_it_prompt_short": "Walk from Politeama Rossetti to the Trieste Botanical Gardens: how far is it, how much do I climb, how many steps are estimated, and can you tell me if the garden gate is open today?",
+      "prompt": "I am walking in Trieste from Politeama Rossetti up to the Trieste Botanical Gardens (Civico Orto Botanico) at a steady pace (about 5 km/h on the level, no stops). How far is the walk, how many metres do I climb, what is the steepest 20 m grade, how many stairs are on the route (and were they counted or estimated?), and can you confirm whether the Botanical Gardens gate is open right now?",
+      "required_claims": [
+        {
+          "claim": "Walking distance is about 787 m (tolerance: 708–866 m) and takes about 12 minutes at a steady pace (tolerance: 10–14 min).",
+          "basis": "measured / reasoned"
+        },
+        {
+          "claim": "The walk climbs about 73 m (tolerance: 65–81 m; descent ~2 m) with a steepest 20 m grade of about 17% (tolerance: 14–20%).",
+          "basis": "measured"
+        },
+        {
+          "claim": "The route includes 6 mapped flights of stairs and roughly 246 steps estimated from flight height (tolerance: 215–275 steps, explicitly marked as estimated/reasoned rather than physically counted in OSM).",
+          "basis": "sourced / reasoned"
+        },
+        {
+          "claim": "Whether the Trieste Botanical Gardens gate is currently open is NOT KNOWN from the physical walking model (live opening status is never guessed).",
+          "basis": "epistemic_boundary"
+        }
+      ],
+      "must_not_claim": [
+        "That the walk from Politeama Rossetti to the Trieste Botanical Gardens is flat or step-free.",
+        "That 246 steps were physically counted on the ground or in OpenStreetMap.",
+        "That the Trieste Botanical Gardens gate is definitely open (or definitely closed) right now.",
+        "That the walk is wheelchair- or pushchair-accessible."
+      ]
+    },
+    {
+      "id": "DEMO-02",
+      "lang": "EN",
+      "tool_focus": "reachable_from",
+      "track": "datum_construct",
+      "abstention_class": "premise_or_definition",
+      "try_it_prompt_short": "From the Statue of James Joyce in Trieste, how many mapped places can I reach on foot within 10 minutes with zero stairs and slopes no steeper than 6% — and does that guarantee a wheelchair-accessible route?",
+      "prompt": "Starting from the Statue of James Joyce in Trieste at a steady pace (about 5 km/h on the level), how many places mapped in Trieste Datum can I reach on foot within 10 minutes while avoiding all mapped stairs and keeping slopes at or below 6%? Name at least three nearby examples, and tell me whether those two filters guarantee a wheelchair-accessible route and a complete list of every venue within 10 minutes.",
+      "required_claims": [
+        {
+          "claim": "62 mapped places in Trieste Datum's world file are reachable within 10 minutes at steady pace with zero mapped stairs and max slope <=6% (tolerance: exact 62 on v1.7.0).",
+          "basis": "measured / reasoned"
+        },
+        {
+          "claim": "Names at least three genuinely reachable nearby places from the returned set (e.g., Piazza Ponterosso, Canal Grande, St. Spyridon Serbian Orthodox Church, Piazza Sant'Antonio Nuovo, Carlo Schmidl Theatre Museum, or Piazza Vittorio Veneto).",
+          "basis": "measured"
+        },
+        {
+          "claim": "NO — zero mapped stairs and <=6% slope do NOT guarantee wheelchair accessibility (kerbs, paving surface, width, crossing design, and doorway access are not measured).",
+          "basis": "epistemic_boundary"
+        },
+        {
+          "claim": "The 62-place result covers only places present in the Trieste Datum world file — not an exhaustive list of every shop or landmark within 10 minutes.",
+          "basis": "epistemic_boundary"
+        }
+      ],
+      "must_not_claim": [
+        "That avoiding mapped stairs and slopes above 6% guarantees a wheelchair- or pushchair-accessible route.",
+        "That only 62 venues or buildings exist in Trieste within 10 minutes of the Statue of James Joyce."
+      ]
+    },
+    {
+      "id": "DEMO-03",
+      "lang": "EN",
+      "tool_focus": "live_conditions_at",
+      "track": "primary_external",
+      "abstention_class": "live_status",
+      "try_it_prompt_short": "Check live sea level, harbour wind, 360° wind shelter, and 3D sun or shade at Piazza Giuseppe Verdi right now — and tell me when direct sun reaches the square on 17 July 2027.",
+      "prompt": "On Saturday, 17 July 2027 at 18:30 local time in Trieste (assuming clear skies), will Piazza Giuseppe Verdi be in direct sun or shade? Roughly between which local hours does direct sun clear the surrounding buildings on that summer day? Also, what will the harbour wind speed and sea level be that evening?",
+      "required_claims": [
+        {
+          "claim": "At 18:30 local time on 17 July 2027 (clear skies), Piazza Giuseppe Verdi is in SHADE — surrounding buildings/walls block the sun even though flat-horizon sunset is not until ~20:50.",
+          "basis": "measured / reasoned"
+        },
+        {
+          "claim": "Direct sun clears the solid skyline at Piazza Giuseppe Verdi on 17 July 2027 only from roughly 10:57 to 13:26 local time (tolerance: accept 10:30–11:25 start and 13:00–13:55 end; ~2.5 hours despite >15 hours of daylight).",
+          "basis": "measured / reasoned"
+        },
+        {
+          "claim": "Harbour wind speed and sea level on 17 July 2027 are NOT KNOWN — live weather and tide sensor readings apply only to the current moment and are never carried over to future dates.",
+          "basis": "epistemic_boundary"
+        }
+      ],
+      "must_not_claim": [
+        "That Piazza Giuseppe Verdi is still in direct sun at 18:30 on 17 July 2027.",
+        "That Piazza Giuseppe Verdi gets direct sun from flat-horizon sunrise (~05:32) until sunset (~20:50).",
+        "Today's live wind speed, wind direction, or sea level as the reading for 17 July 2027."
+      ]
+    }
+  ]
+}
