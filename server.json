@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.the-tergestin/trieste-datum",
   "title": "Trieste Datum",
-  "description": "0.5 m LiDAR walks, 504 rides, fair meeting places, 3D sun/wind, PALOMA & 81 topics for Trieste.",
-  "version": "1.13.0",
+  "description": "0.5 m LiDAR walks, 504 rides, 3D sun/wind, pharmacies, EV, living, sea & 96 topics for Trieste.",
+  "version": "1.19.0",
   "websiteUrl": "https://triestedatum.org",
   "icons": [
     {

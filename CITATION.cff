@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use Trieste Datum open data or TriesteBench receipts/schema in research, benchmarks, or civic tooling, please cite it using these metadata."
+type: dataset
+title: "Trieste Datum & TriesteBench v2.0–v2.2: Open 0.5 m LiDAR 4D City Twin, Dual-Boundary Rubric Schema, and 3-Lab MCP Grounding Receipts"
+version: "2.2.0"
+date-released: "2026-12-09"
+authors:
+  - family-names: "Danieli"
+    given-names: "Arthur"
+    email: "info@triestedatum.org"
+    affiliation: "Trieste Datum (Independent Civic Open-Data Project, Trieste, Italy)"
+url: "https://triestedatum.org"
+repository-code: "https://github.com/the-tergestin/trieste-datum-data"
+license: "CC-BY-4.0"
+abstract: >-
+  Open aggregate benchmark receipts, Dual-Boundary evaluation rubric schema
+  (3 zero-overlap public demo items), publication charts, and cryptographic
+  SHA-256 commitments to sealed private evaluation vaults from TriesteBench
+  v2.0–v2.2 (1,800 blinded API responses across Anthropic Claude, OpenAI GPT,
+  and Google Gemini; dual cross-vendor blind judging up to Cohen's kappa =
+  0.8809). Evaluates real-world spatial, 4D microclimate, and civic grounding
+  via Trieste Datum (https://triestedatum.org, zero-auth read-only MCP at
+  https://triestedatum.org/mcp), a 5-language open-data city twin of Trieste,
+  Italy built on Regione Autonoma Friuli Venezia Giulia 0.5 m LiDAR (IRDAT
+  11826, IODL 2.0 / CC BY 4.0), DBTfvg (CC BY 4.0), OpenStreetMap (ODbL 1.0),
+  Protezione Civile FVG & ISPRA live sensors (CC BY 4.0), and Copernicus
+  WorldDEM-30 far-horizon terrain. Held-out evaluation prompts remain offline
+  to prevent training contamination.
+keywords:
+  - "Model Context Protocol"
+  - "MCP"
+  - "AI Grounding"
+  - "Epistemic Abstention"
+  - "Hallucination Benchmark"
+  - "Open Data"
+  - "LiDAR"
+  - "Digital Twin"
+  - "Trieste"
+  - "Civic Tech"
+references:
+  - type: website
+    title: "Trieste Datum — Open Data & MCP Server for Trieste, Italy"
+    url: "https://triestedatum.org"
+  - type: website
+    title: "European Data Portal Reuse Case: Trieste Datum"
+    url: "https://data.europa.eu/dashboard/en/community/data-reusers/data-reuse/reuse-case-trieste-datum-turning-regional-05-m-lidar-topographic"
+  - type: website
+    title: "Italian National Open-Data Catalogue (dati.gov.it) Reuse Case 529"
+    url: "https://www.dati.gov.it/node/529"
