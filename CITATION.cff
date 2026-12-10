@@ -3,7 +3,8 @@ message: "If you use Trieste Datum open data or TriesteBench receipts/schema in 
 type: dataset
 title: "Trieste Datum & TriesteBench v2.0–v2.2: Open 0.5 m LiDAR 4D City Twin, Dual-Boundary Rubric Schema, and 3-Lab MCP Grounding Receipts"
 version: "2.2.0"
-date-released: "2026-12-09"
+doi: "10.5281/zenodo.25047628"
+date-released: "2026-12-10"
 authors:
   - family-names: "Danieli"
     given-names: "Arthur"
