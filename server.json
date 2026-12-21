@@ -3,7 +3,7 @@
   "name": "io.github.the-tergestin/trieste-datum",
   "title": "Trieste Datum",
   "description": "Open-data twin of Trieste, Italy, in the making: from street slopes to latest wind on the pier.",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "websiteUrl": "https://triestedatum.org",
   "icons": [
     {
